@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>CanadaSettle — پول‌ات تا کی کشش داره؟</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;
+  --s1:#13131a;
+  --s2:#1c1c26;
+  --s3:#242433;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.12);
+  --accent:#5b8def;
+  --accent2:#7c6dfa;
+  --text:#f0f0f8;
+  --muted:#7a7a9a;
+  --green:#34d399;
+  --green-dim:rgba(52,211,153,0.12);
+  --amber:#fbbf24;
+  --red:#f87171;
+  --r:16px;
+  --r-sm:10px;
+}
+body{font-family:'Vazirmatn',-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:0 0 80px}
+
+/* Hero */
+.hero{
+  background:linear-gradient(160deg,#0d0d18 0%,#111128 100%);
+  border-bottom:1px solid var(--border);
+  text-align:center;padding:56px 24px 48px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(91,141,239,0.1) 0%,transparent 70%);
+  pointer-events:none;
+}
+.logo{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:20px;opacity:0.8}
+.hero h1{font-size:24px;font-weight:700;background:linear-gradient(135deg,#6c63ff,#ff6584);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px;line-height:1.3;letter-spacing:-0.01em}
+.hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:16px;color:var(--muted);font-weight:300;max-width:340px;margin:0 auto}
+
+/* Container */
+.wrap{max-width:560px;margin:0 auto;padding:28px 18px}
+
+/* Card */
+.card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:14px}
+.card-label{font-size:12px;font-weight:700;color:var(--text);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:14px}
+
+/* Name input */
+.name-input-wrap{
+  display:flex;align-items:center;gap:10px;
+  background:var(--s2);border:1.5px solid var(--border2);
+  border-radius:100px;padding:10px 16px;transition:border-color 0.2s;
+}
+.name-input-wrap:focus-within{border-color:var(--accent)}
+.name-input-wrap span{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.name-input-wrap input{
+  flex:1;border:none;background:transparent;font-family:'Vazirmatn',sans-serif;
+  font-size:15px;color:var(--text);outline:none;text-align:right;
+}
+.name-input-wrap input::placeholder{color:var(--muted)}
+
+/* Chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  padding:8px 15px;border-radius:100px;border:1.5px solid var(--border2);
+  background:var(--s2);color:var(--muted);font-size:13px;font-weight:500;
+  cursor:pointer;transition:all 0.15s;font-family:'Vazirmatn',sans-serif;
+}
+.chip:hover{border-color:var(--accent);color:var(--text)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* Stepper */
+.step-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 0;border-bottom:1px solid var(--border);
+}
+.step-row:last-child{border-bottom:none;padding-bottom:0}
+.step-row:first-child{padding-top:0}
+.step-label{font-size:15px;color:var(--text)}
+.stepper{display:flex;align-items:center;gap:16px}
+.sbtn{
+  width:32px;height:32px;border-radius:50%;border:1.5px solid var(--border2);
+  background:transparent;color:var(--accent);font-size:20px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.15s;font-family:'Vazirmatn',sans-serif;line-height:1;
+}
+.sbtn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.snum{font-size:16px;font-weight:700;color:var(--text);min-width:18px;text-align:center}
+
+/* Slider */
+.sl-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sl-name{font-size:15px;color:var(--text)}
+.sl-val{font-size:15px;font-weight:700;color:var(--accent)}
+input[type=range]{
+  width:100%;-webkit-appearance:none;height:3px;
+  border-radius:3px;background:var(--s3);outline:none;margin-top:10px;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+  background:var(--accent);cursor:pointer;box-shadow:0 0 0 4px rgba(91,141,239,0.2);
+}
+
+/* Daycare */
+.dc-list{display:flex;flex-direction:column;gap:8px}
+.dc-item{
+  display:flex;align-items:center;gap:12px;padding:13px 15px;
+  border-radius:var(--r-sm);border:1.5px solid var(--border);
+  cursor:pointer;transition:all 0.15s;
+}
+.dc-item:hover{border-color:var(--accent)}
+.dc-item.on{border-color:var(--accent);background:rgba(91,141,239,0.08)}
+.dc-dot{
+  width:20px;height:20px;border-radius:50%;border:2px solid var(--muted);
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.15s;
+}
+.dc-item.on .dc-dot{border-color:var(--accent);background:var(--accent)}
+.dc-dot::after{content:'';width:7px;height:7px;border-radius:50%;background:#fff;display:none}
+.dc-item.on .dc-dot::after{display:block}
+.dc-info{flex:1}
+.dc-t{font-size:14px;font-weight:500;color:var(--text)}
+.dc-s{font-size:11px;color:var(--muted);margin-top:2px}
+.dc-p{font-size:13px;font-weight:700;color:var(--accent)}
+
+/* CTA */
+.cta{
+  width:100%;padding:16px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;border:none;border-radius:100px;
+  font-family:'Vazirmatn',sans-serif;font-size:16px;font-weight:700;
+  cursor:pointer;transition:opacity 0.15s,transform 0.1s;letter-spacing:-0.01em;
+  box-shadow:0 4px 20px rgba(91,141,239,0.3);
+}
+.cta:hover{opacity:0.92}
+.cta:active{transform:scale(0.98)}
+
+/* ── RESULTS ── */
+.results{margin-top:22px}
+
+/* Main result card */
+.res-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:14px}
+.res-top{padding:24px 20px 20px;border-bottom:1px solid var(--border)}
+.res-greeting{font-size:13px;color:var(--muted);margin-bottom:16px}
+.res-greeting strong{color:var(--text)}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:18px}
+.res-lbl{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0.04em;margin-bottom:6px}
+.res-num{font-size:30px;font-weight:700;letter-spacing:-0.025em;line-height:1}
+.res-num.g{color:var(--green)}
+.res-num.a{color:var(--amber)}
+.res-num.r{color:var(--red)}
+.runway-track{height:5px;background:var(--s3);border-radius:5px;overflow:hidden}
+.runway-bar{height:100%;border-radius:5px;transition:width 0.7s cubic-bezier(0.34,1.4,0.64,1),background 0.3s}
+.runway-cap{font-size:13px;color:var(--muted);margin-top:8px}
+.subsidy{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--green-dim);color:var(--green);
+  font-size:12px;font-weight:600;padding:5px 13px;
+  border-radius:100px;margin-top:12px;border:1px solid rgba(52,211,153,0.25);
+}
+
+/* Share btn */
+.share-btn{
+  width:100%;margin-top:14px;padding:12px;
+  background:transparent;border:1.5px solid var(--border2);
+  color:var(--muted);border-radius:100px;font-family:'Vazirmatn',sans-serif;
+  font-size:14px;font-weight:600;cursor:pointer;transition:all 0.15s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.share-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Breakdown */
+.bkd{padding:0 20px}
+.bk-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:11px 0;border-bottom:1px solid var(--border);font-size:14px;
+}
+.bk-row:last-child{border-bottom:none}
+.bk-name{color:var(--muted)}
+.bk-val{font-weight:500;color:var(--text)}
+.bk-track{width:100%;height:2px;background:var(--s3);border-radius:2px;margin-top:4px;overflow:hidden}
+.bk-fill{height:100%;background:var(--accent);border-radius:2px;opacity:0.4;transition:width 0.5s ease}
+
+/* Compare */
+.cmp-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:14px}
+.sec-hdr{padding:16px 20px 14px;border-bottom:1px solid var(--border);font-size:12px;font-weight:700;color:var(--text);letter-spacing:0.08em;text-transform:uppercase}
+.cmp-row{
+  display:flex;align-items:center;gap:12px;
+  padding:13px 20px;border-bottom:1px solid var(--border);
+}
+.cmp-row:last-child{border-bottom:none}
+.cmp-row.cur{background:rgba(91,141,239,0.06)}
+.cmp-city{font-size:14px;font-weight:500;flex:1}
+.cur-tag{
+  font-size:10px;font-weight:700;color:var(--accent);
+  background:rgba(91,141,239,0.15);padding:2px 7px;
+  border-radius:100px;margin-right:6px;
+}
+.cmp-rent{font-size:13px;color:var(--muted);min-width:64px;text-align:left}
+.cmp-run{font-size:13px;font-weight:700;min-width:50px;text-align:left}
+.cmp-run.g{color:var(--green)}
+.cmp-run.a{color:var(--amber)}
+.cmp-run.r{color:var(--red)}
+.cmp-tag{
+  font-size:11px;font-weight:700;padding:3px 9px;border-radius:100px;min-width:68px;text-align:center;
+}
+.cmp-tag.save{background:var(--green-dim);color:var(--green)}
+.cmp-tag.cost{background:rgba(248,113,113,0.12);color:var(--red)}
+.cmp-tag.same{background:var(--s3);color:var(--muted)}
+
+/* Checklist */
+.chk-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:14px}
+.chk-item{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:14px 20px;border-bottom:1px solid var(--border);
+  cursor:pointer;transition:background 0.1s;
+}
+.chk-item:last-child{border-bottom:none}
+.chk-item:hover{background:var(--s2)}
+.chk-item.done{opacity:0.45}
+.chk-circle{
+  width:22px;height:22px;border-radius:50%;border:2px solid var(--border2);
+  flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;font-size:12px;color:#fff;
+}
+.chk-item.done .chk-circle{background:var(--green);border-color:var(--green)}
+.chk-body{flex:1}
+.chk-t{font-size:14px;font-weight:500;color:var(--text);margin-bottom:2px}
+.chk-item.done .chk-t{text-decoration:line-through;color:var(--muted)}
+.chk-s{font-size:12px;color:var(--muted);line-height:1.5}
+.chk-link{font-size:12px;color:var(--accent);margin-top:4px;display:inline-block;text-decoration:none}
+.chk-link:hover{text-decoration:underline}
+.urg{font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px;flex-shrink:0;margin-top:3px}
+.urg-h{background:rgba(248,113,113,0.15);color:var(--red)}
+.urg-m{background:rgba(251,191,36,0.15);color:var(--amber)}
+.urg-l{background:var(--green-dim);color:var(--green)}
+
+/* Nudges */
+.ndg-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.ndg-item{
+  display:flex;gap:14px;padding:15px 20px;
+  border-bottom:1px solid var(--border);transition:background 0.1s;
+}
+.ndg-item:last-child{border-bottom:none}
+.ndg-item:hover{background:var(--s2)}
+.ndg-ico{font-size:18px;flex-shrink:0;width:24px;text-align:center;margin-top:2px}
+.ndg-txt{font-size:14px;line-height:1.65;color:var(--text)}
+.ndg-txt strong{color:var(--accent);font-weight:600}
+.ndg-txt a{color:var(--accent);text-decoration:none}
+.ndg-txt a:hover{text-decoration:underline}
+
+/* Share modal */
+.modal-bg{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,0.75);z-index:200;
+  align-items:center;justify-content:center;padding:20px;
+  backdrop-filter:blur(4px);
+}
+.modal-bg.open{display:flex}
+.modal{
+  background:var(--s1);border:1px solid var(--border2);
+  border-radius:var(--r);padding:28px 22px;max-width:340px;width:100%;text-align:center;
+}
+.modal h3{font-size:18px;font-weight:700;letter-spacing:-0.02em;margin-bottom:6px}
+.modal p{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:20px}
+.modal-num{font-size:52px;font-weight:700;letter-spacing:-0.03em;line-height:1;margin:12px 0 4px}
+.modal-num.g{color:var(--green)}
+.modal-num.a{color:var(--amber)}
+.modal-num.r{color:var(--red)}
+.modal-sub{font-size:13px;color:var(--muted);margin-bottom:24px}
+.modal-copy{
+  width:100%;padding:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;border:none;border-radius:100px;font-family:'Vazirmatn',sans-serif;
+  font-size:14px;font-weight:700;cursor:pointer;margin-bottom:10px;transition:opacity 0.15s;
+}
+.modal-copy:hover{opacity:0.9}
+.modal-close{
+  width:100%;padding:11px;background:transparent;
+  border:1.5px solid var(--border2);color:var(--muted);
+  border-radius:100px;font-family:'Vazirmatn',sans-serif;
+  font-size:13px;cursor:pointer;transition:all 0.15s;
+}
+.modal-close:hover{border-color:var(--text);color:var(--text)}
+
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.anim{animation:up 0.4s cubic-bezier(0.34,1.2,0.64,1) both}
+
+/* Bottom Nav */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:var(--s1);border-top:1px solid var(--border);
+  display:flex;z-index:100;
+  padding-bottom:env(safe-area-inset-bottom);
+  backdrop-filter:blur(12px);
+}
+.bnav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  gap:4px;padding:10px 0 8px;border:none;background:transparent;
+  cursor:pointer;transition:all 0.2s;
+}
+.bnav-ico{font-size:22px;line-height:1;filter:grayscale(1);opacity:0.5;transition:all 0.2s}
+.bnav-lbl{font-size:10px;font-weight:600;color:var(--muted);font-family:'Vazirmatn',sans-serif;transition:all 0.2s}
+.bnav-item.on .bnav-ico{filter:none;opacity:1;transform:translateY(-2px)}
+.bnav-item.on .bnav-lbl{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <a href="#" style="text-decoration:none"><div class="logo">Newcomerly</div></a>
+  <h1>حساب‌کتاب زندگی در کانادا</h1>
+  <p>ببین پول‌ات تا کی کشش داره 🍁</p>
+</div>
+
+<!-- Tabs removed - using bottom nav now -->
+
+<!-- Calculator Tab -->
+<div id="tab-calc" class="wrap">
+
+  <div class="card">
+    <div class="card-label">اسمت چیه؟</div>
+    <div class="name-input-wrap">
+      <span>👤</span>
+      <input id="uname" type="text" placeholder="مثلاً آیدا..." maxlength="20" autocomplete="off" autocorrect="off" autocapitalize="off">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">📍 محله</div>
+    <div class="chips" id="city-chips">
+      <button class="chip on" data-val="downtown" onclick="sel(this,'city')">داون‌تاون</button>
+      <button class="chip" data-val="burnaby" onclick="sel(this,'city')">برنابی</button>
+      <button class="chip" data-val="surrey" onclick="sel(this,'city')">سری</button>
+      <button class="chip" data-val="north-van" onclick="sel(this,'city')">نورت ونکور</button>
+      <button class="chip" data-val="west-van" onclick="sel(this,'city')">وست ونکور</button>
+      <button class="chip" data-val="coquitlam" onclick="sel(this,'city')">کوکیتلام</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">👨‍👩‍👧 خانواده</div>
+    <div class="step-row">
+      <span class="step-label">بزرگسال</span>
+      <div class="stepper">
+        <button class="sbtn" onclick="step('a',-1)">−</button>
+        <span class="snum" id="av">۲</span>
+        <button class="sbtn" onclick="step('a',1)">+</button>
+      </div>
+    </div>
+    <div class="step-row">
+      <div><div class="step-label">بچه زیر ۵ سال</div><div style="font-size:11px;color:var(--muted);margin-top:2px">دی‌کر یا پری‌اسکول</div></div>
+      <div class="stepper">
+        <button class="sbtn" onclick="step('k0',-1)">−</button>
+        <span class="snum" id="k0v">۱</span>
+        <button class="sbtn" onclick="step('k0',1)">+</button>
+      </div>
+    </div>
+    <div class="step-row">
+      <div><div class="step-label">بچه ۵ تا ۱۲ سال</div><div style="font-size:11px;color:var(--muted);margin-top:2px">مدرسه رایگان + after school care</div></div>
+      <div class="stepper">
+        <button class="sbtn" onclick="step('k2',-1)">−</button>
+        <span class="snum" id="k2v">۰</span>
+        <button class="sbtn" onclick="step('k2',1)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">🚇 حمل‌ونقل</div>
+    <div class="chips" id="trans-chips">
+      <button class="chip on" data-val="transit" onclick="sel(this,'trans')">حمل‌ونقل عمومی</button>
+      <button class="chip" data-val="car" onclick="sel(this,'trans')">ماشین شخصی</button>
+      <button class="chip" data-val="both" onclick="sel(this,'trans')">هر دو</button>
+    </div>
+  </div>
+
+  <div class="card" id="dc-card">
+    <div class="card-label">👶 نوع مراقبت</div>
+    <div style="font-size:11px;color:var(--muted);margin-bottom:8px">دی‌کر (زیر ۵ سال)</div>
+    <div class="dc-list">
+      <div class="dc-item on" id="dc-private" onclick="selDC('private')">
+        <div class="dc-dot"></div>
+        <div class="dc-info"><div class="dc-t">خصوصی</div><div class="dc-s">دی‌کر یا پری‌اسکول خصوصی</div></div>
+        <div class="dc-p">~$۱,۴۰۰</div>
+      </div>
+      <div class="dc-item" id="dc-public" onclick="selDC('public')">
+        <div class="dc-dot"></div>
+        <div class="dc-info"><div class="dc-t">دولتی BC ($10 در روز)</div><div class="dc-s">لیست انتظار داره ولی ماهی $1,200 ارزون‌تره</div></div>
+        <div class="dc-p">~$۲۲۰</div>
+      </div>
+    </div>
+    <div style="font-size:11px;color:var(--muted);margin:14px 0 8px">مدرسه (۵ تا ۱۲ سال)</div>
+    <div class="dc-list">
+      <div class="dc-item" id="dc-afterschool" onclick="selDC('afterschool')">
+        <div class="dc-dot"></div>
+        <div class="dc-info"><div class="dc-t">After School Care</div><div class="dc-s">مدرسه رایگانه — فقط هزینه قبل/بعد مدرسه</div></div>
+        <div class="dc-p">~$۵۷۰</div>
+      </div>
+      <div class="dc-item" id="dc-home" onclick="selDC('home')">
+        <div class="dc-dot"></div>
+        <div class="dc-info"><div class="dc-t">یکی خونه می‌مونه</div><div class="dc-s">هزینه مراقبت صفر میشه</div></div>
+        <div class="dc-p">$۰</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">💰 پس‌انداز فعلی</div>
+    <div class="sl-row">
+      <span class="sl-name">مجموع دلار</span>
+      <span class="sl-val" id="sv">$۳۰,۰۰۰</span>
+    </div>
+    <input type="range" id="savings" min="5000" max="100000" step="1000" value="30000" oninput="updS('savings');if(document.getElementById('results').style.display!=='none')calc()">
+  </div>
+
+  <div class="card">
+    <div class="card-label">💼 درآمد ماهانه</div>
+    <div class="sl-row">
+      <span class="sl-name">اگه الان درآمدی داری</span>
+      <span class="sl-val" id="iv">$۰</span>
+    </div>
+    <input type="range" id="income" min="0" max="10000" step="500" value="0" oninput="updS('income');if(document.getElementById('results').style.display!=='none')calc()">
+  </div>
+
+  <button class="cta" onclick="calcAndScroll()">محاسبه کن ✦</button>
+
+  <div id="results" class="results" style="display:none">
+
+    <!-- Main -->
+    <div class="res-card anim">
+      <div class="res-top">
+        <div class="res-greeting" id="greeting"></div>
+        <div class="res-grid">
+          <div><div class="res-lbl">هزینه ماهانه</div><div class="res-num r" id="rtotal">$۰</div></div>
+          <div><div class="res-lbl">تا کی دووم میاری</div><div class="res-num g" id="rrunway">—</div></div>
+        </div>
+        <div class="runway-track"><div class="runway-bar" id="rbar" style="width:0%"></div></div>
+        <div class="runway-cap" id="rcap"></div>
+        <div id="rsubsidy" style="display:none" class="subsidy">✓ احتمالاً واجد شرایط سابسیدی دی‌کر BC هستی</div>
+        <div id="rscore"></div>
+        <button class="share-btn" onclick="openModal()"><span>↗</span> نتیجه رو share کن</button>
+      </div>
+      <div class="bkd" id="breakdown"></div>
+    </div>
+
+    <!-- Compare -->
+    <div class="cmp-card anim" style="animation-delay:0.06s">
+      <div class="sec-hdr">مقایسه محله‌ها</div>
+      <div id="cmp-rows"></div>
+    </div>
+
+    <!-- Checklist -->
+    <div class="chk-card anim" style="animation-delay:0.1s">
+      <div class="sec-hdr">چک‌لیست تازه‌واردها</div>
+      <div id="checklist"></div>
+    </div>
+
+    <!-- Housing & Banks -->
+    <div class="chk-card anim" style="animation-delay:0.12s">
+      <div class="sec-hdr">🏠 سایت‌های پیدا کردن خونه</div>
+      <div style="padding:4px 20px 8px">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;border-bottom:1px solid var(--border)">
+          <a href="https://www.kijiji.ca" target="_blank" style="padding:7px 14px;background:var(--s2);border:1px solid var(--border2);border-radius:100px;color:var(--accent);font-size:13px;text-decoration:none">Kijiji ←</a>
+          <a href="https://www.facebook.com/marketplace" target="_blank" style="padding:7px 14px;background:var(--s2);border:1px solid var(--border2);border-radius:100px;color:var(--accent);font-size:13px;text-decoration:none">Facebook Marketplace ←</a>
+          <a href="https://www.rentfaster.ca" target="_blank" style="padding:7px 14px;background:var(--s2);border:1px solid var(--border2);border-radius:100px;color:var(--accent);font-size:13px;text-decoration:none">Rentfaster ←</a>
+          <a href="https://www.craigslist.org" target="_blank" style="padding:7px 14px;background:var(--s2);border:1px solid var(--border2);border-radius:100px;color:var(--accent);font-size:13px;text-decoration:none">Craigslist ←</a>
+          <a href="https://www.padmapper.com" target="_blank" style="padding:7px 14px;background:var(--s2);border:1px solid var(--border2);border-radius:100px;color:var(--accent);font-size:13px;text-decoration:none">PadMapper ←</a>
+        </div>
+        <div style="padding:12px 0 4px;font-size:12px;color:var(--muted);line-height:1.7">
+          💡 <strong style="color:var(--text)">نکته:</strong> اجاره معمولاً آخر ماهه — از چند ماه قبل پیگیری کن. برای اسکان موقت اول، Airbnb یا Kijiji short-term بهترن.
+        </div>
+      </div>
+      <div class="sec-hdr" style="margin-top:4px">🏦 بانک‌های پیشنهادی برای نیوکامر</div>
+      <div style="padding:0 20px 16px;display:flex;flex-direction:column;gap:8px;margin-top:12px">
+        <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--s2);border-radius:10px;border:1px solid var(--border)">
+          <span style="font-size:13px;font-weight:600;color:var(--text);flex:1">CIBC</span>
+          <span style="font-size:12px;color:var(--muted)">محبوب مهاجرا — credit limit راحت‌تر میره بالا</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--s2);border-radius:10px;border:1px solid var(--border)">
+          <span style="font-size:13px;font-weight:600;color:var(--text);flex:1">TD</span>
+          <span style="font-size:12px;color:var(--muted)">صرافی‌های ایرانی راحت حواله میفرستن</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--s2);border-radius:10px;border:1px solid var(--border)">
+          <span style="font-size:13px;font-weight:600;color:var(--text);flex:1">Scotiabank</span>
+          <span style="font-size:12px;color:var(--muted)">پکیج نیوکامر خوب — هم‌سطح CIBC</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nudges -->
+    <div class="ndg-card anim" style="animation-delay:0.14s">
+      <div class="sec-hdr">نکات هوشمند</div>
+      <div id="nudges"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Stores Tab -->
+<div id="tab-stores" class="wrap" style="display:none">
+
+  <!-- Search -->
+  <div class="card">
+    <div class="name-input-wrap">
+      <span>🔍</span>
+      <input id="store-search" type="text" placeholder="جستجو... مثلاً کیسه فریزر" oninput="filterItems()" autocomplete="off">
+    </div>
+  </div>
+
+  <div id="items-list"></div>
+
+</div>
+
+<!-- Share Modal -->
+<div class="modal-bg" id="modal" onclick="bgClose(event)">
+  <div class="modal">
+    <div id="share-card-visual" style="border-radius:16px;overflow:hidden;margin-bottom:16px"></div>
+    <button class="modal-copy" onclick="saveImage()">📸 ذخیره عکس</button>
+    <button class="modal-copy" style="background:var(--accent2);margin-top:8px" onclick="copyResult()">📋 کپی متن</button>
+    <button class="modal-close" onclick="closeModal()">بستن</button>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script>
+// ── Tab switching ──
+function switchTab(tab){
+  document.getElementById('tab-calc').style.display=tab==='calc'?'block':'none';
+  document.getElementById('tab-stores').style.display=tab==='stores'?'block':'none';
+  document.getElementById('tab-pack').style.display=tab==='pack'?'block':'none';
+  document.getElementById('bnav-calc').classList.toggle('on',tab==='calc');
+  document.getElementById('bnav-stores').classList.toggle('on',tab==='stores');
+  document.getElementById('bnav-pack').classList.toggle('on',tab==='pack');
+  if(tab==='stores') renderItems();
+  if(tab==='pack') renderPack();
+}
+
+// ── Packing data from PDF ──
+const PACK_DATA=[
+  {cat:'📄 مدارک ضروری', items:[
+    {id:'p1',text:'پاسپورت جدید + برگه‌های لندینگ'},
+    {id:'p2',text:'شناسنامه / کارت ملی + ترجمه رسمی'},
+    {id:'p3',text:'مدارک تحصیلی + ریز نمرات + ترجمه'},
+    {id:'p4',text:'گواهی نامه رانندگی (اصل)'},
+    {id:'p5',text:'مدارک سابقه بیمه خودرو'},
+    {id:'p6',text:'سند ازدواج + ترجمه'},
+    {id:'p7',text:'مدارک واکسیناسیون (کارت زرد بین‌المللی)'},
+    {id:'p8',text:'سوابق پزشکی و نسخه داروها'},
+    {id:'p9',text:'مدارک تحصیلی بچه‌ها + کارنامه'},
+    {id:'p10',text:'دلار آمریکا (بهترین نرخ تبدیل داره)'},
+    {id:'p11',text:'کارت‌های بانکی ایران با رمز دوم'},
+  ]},
+  {cat:'💊 داروهای ضروری', items:[
+    {id:'m1',text:'مسکن: ژلوفن ۴۰۰ یا نوافن (حداقل ۳ ورق)'},
+    {id:'m2',text:'آنتی‌بیوتیک: آزیترومایسین ۵۰۰ (۳ ورق)'},
+    {id:'m3',text:'داروی سرماخوردگی: کلد استاپ (۲ ورق)'},
+    {id:'m4',text:'استامینوفن ساده (۳ ورق)'},
+    {id:'m5',text:'آنتی هیستامین / لوراتادین'},
+    {id:'m6',text:'قرص گوارشی: رانیتیدین، هیوسین'},
+    {id:'m7',text:'پماد هیدروکورتیزون'},
+    {id:'m8',text:'چسب زخم در سایزهای مختلف'},
+    {id:'m9',text:'تب‌سنج دیجیتال باکیفیت'},
+  ]},
+  {cat:'👶 داروی بچه (اگه بچه داری)', items:[
+    {id:'k1',text:'شربت استامینوفن و ایبوپروفن'},
+    {id:'k2',text:'شیاف استامینوفن'},
+    {id:'k3',text:'شربت آزیترومایسین ۲۰۰'},
+    {id:'k4',text:'اسپری سدیم کلراید (باز کردن بینی)'},
+    {id:'k5',text:'بسته‌های ORS (جبران آب از دست رفته)'},
+  ]},
+  {cat:'🧳 وسایل ضروری چمدان', items:[
+    {id:'w1',text:'تبدیل دوشاخه ایرانی به پریز کانادایی (۴-۵ عدد)'},
+    {id:'w2',text:'لباس زیر و جوراب (چند دست نو)'},
+    {id:'w3',text:'پتوی مسافرتی سبک'},
+    {id:'w4',text:'وسایل بهداشت دهان (مسواک، خمیردندان، نخ)'},
+    {id:'w5',text:'دستمال مرطوب و کاغذی'},
+    {id:'w6',text:'ست خیاطی کوچک'},
+    {id:'w7',text:'عینک طبی یا آفتابی یدکی'},
+    {id:'w8',text:'زیپ‌بگ در همه سایزها'},
+    {id:'w9',text:'لباس مناسب فصل ورود'},
+  ]},
+  {cat:'🥘 مواد غذایی مجاز', items:[
+    {id:'f1',text:'ادویه‌ها: زردچوبه، زعفران، ادویه پلو'},
+    {id:'f2',text:'سبزی خشک: نعنا، شوید، سبزی قورمه'},
+    {id:'f3',text:'آجیل: پسته، گردو، بادام'},
+    {id:'f4',text:'میوه خشک: آلو، زرشک، لیمو عمانی'},
+    {id:'f5',text:'نان لواش بسته‌بندی (برای روزهای اول)'},
+    {id:'f6',text:'چای، دمنوش، نبات'},
+  ]},
+  {cat:'🚫 اقلام ممنوعه', items:[
+    {id:'b1',text:'❌ مشتقات لبنی: ماست، شیر، کشک'},
+    {id:'b2',text:'❌ میوه و سبزی تازه'},
+    {id:'b3',text:'❌ گوشت و مرغ (خام یا پخته)'},
+    {id:'b4',text:'❌ بذر و دانه گیاهان'},
+    {id:'b5',text:'❌ مکمل‌های ورزشی'},
+  ]},
+  {cat:'📱 کارهای قبل از پرواز', items:[
+    {id:'a1',text:'رمز دوم تمام کارت‌های بانکی'},
+    {id:'a2',text:'توکن بانکی (دستگاه رمزساز)'},
+    {id:'a3',text:'اپ موبایل‌بانک سامان یا پاسارگاد'},
+    {id:'a4',text:'پروفایل LinkedIn آپدیت شده'},
+    {id:'a5',text:'ثبت‌نام در دوره‌های آنلاین YMCA یا AEIP'},
+    {id:'a6',text:'رزرو مسکن موقت (Airbnb یا Kijiji)'},
+    {id:'a7',text:'بیمه مسافرتی (تا دریافت MSP)'},
+    {id:'a8',text:'چکاپ دندان‌پزشکی (کانادا خیلی گرونه!)'},
+  ]},
+];
+
+// Pack checklist state
+let packDone={};
+try{packDone=JSON.parse(localStorage.getItem('cs_pack')||'{}');}catch(e){}
+
+function togglePack(id){
+  packDone[id]=!packDone[id];
+  try{localStorage.setItem('cs_pack',JSON.stringify(packDone));}catch(e){}
+  renderPack();
+}
+
+function renderPack(){
+  const total=PACK_DATA.reduce((s,c)=>s+c.items.length,0);
+  const done=Object.values(packDone).filter(Boolean).length;
+  const pct=Math.round(done/total*100);
+
+  document.getElementById('pack-list').innerHTML=`
+    <!-- Progress -->
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <span style="font-size:14px;font-weight:600;color:var(--text)">پیشرفت آماده‌سازی</span>
+        <span style="font-size:14px;font-weight:700;color:var(--accent)">${F(done)} از ${F(total)}</span>
+      </div>
+      <div style="height:6px;background:var(--s3);border-radius:6px;overflow:hidden">
+        <div style="height:100%;width:${pct}%;background:${pct===100?'var(--green)':'var(--accent)'};border-radius:6px;transition:width 0.4s"></div>
+      </div>
+      ${pct===100?`<div style="text-align:center;margin-top:10px;font-size:13px;color:var(--green)">🎉 همه چیز آماده‌ست! Welcome to Canada!</div>`:''}
+    </div>
+
+    ${PACK_DATA.map(cat=>`
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-label">${cat.cat}</div>
+        ${cat.items.map(item=>`
+          <div onclick="togglePack('${item.id}')" style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);cursor:pointer;opacity:${packDone[item.id]?0.5:1}">
+            <div style="width:22px;height:22px;border-radius:50%;border:2px solid ${packDone[item.id]?'var(--green)':'var(--border2)'};background:${packDone[item.id]?'var(--green)':'transparent'};flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.2s;font-size:12px;color:#fff">
+              ${packDone[item.id]?'✓':''}
+            </div>
+            <span style="font-size:14px;color:var(--text);${packDone[item.id]?'text-decoration:line-through;color:var(--muted)':''}">${item.text}</span>
+          </div>
+        `).join('')}
+      </div>
+    `).join('')}
+  `;
+}
+
+// ── Stores data ──
+const STORES=[
+  {e:'🔴',n:'Costco'},{e:'🟡',n:'Dollarama'},{e:'🟢',n:'Superstore'},
+  {e:'🔵',n:'Walmart'},{e:'🌸',n:'T&T'},{e:'🟠',n:'No Frills'},
+  {e:'💊',n:'Shoppers'},{e:'🟤',n:'Save-On'},{e:'👗',n:'Winners'},
+  {e:'🏪',n:'Old Navy'},{e:'👟',n:'Sport Chek'},
+];
+const ITEMS=[
+  // لبنیات
+  {id:1,cat:'🥛 لبنیات',name:'شیر'},
+  {id:2,cat:'🥛 لبنیات',name:'ماست'},
+  {id:3,cat:'🥛 لبنیات',name:'پنیر'},
+  {id:4,cat:'🥛 لبنیات',name:'کره و خامه'},
+  // گوشت
+  {id:5,cat:'🥩 گوشت و پروتئین',name:'مرغ'},
+  {id:6,cat:'🥩 گوشت و پروتئین',name:'گوشت قرمز'},
+  {id:7,cat:'🥩 گوشت و پروتئین',name:'تخم‌مرغ'},
+  {id:8,cat:'🥩 گوشت و پروتئین',name:'ماهی و میگو'},
+  // سبزی
+  {id:9,cat:'🥦 سبزی و میوه',name:'سبزیجات تازه'},
+  {id:10,cat:'🥦 سبزی و میوه',name:'میوه تازه'},
+  {id:11,cat:'🥦 سبزی و میوه',name:'سبزی خشک'},
+  // مواد خشک
+  {id:12,cat:'🍚 مواد خشک',name:'برنج'},
+  {id:13,cat:'🍚 مواد خشک',name:'روغن'},
+  {id:14,cat:'🍚 مواد خشک',name:'حبوبات و عدس'},
+  {id:15,cat:'🍚 مواد خشک',name:'ادویه و زعفران'},
+  {id:16,cat:'🍚 مواد خشک',name:'آرد و قند و شکر'},
+  // آشپزخانه
+  {id:17,cat:'🥡 آشپزخانه',name:'کیسه فریزر و زیپ‌لاک'},
+  {id:18,cat:'🥡 آشپزخانه',name:'ظروف یکبار مصرف'},
+  {id:19,cat:'🥡 آشپزخانه',name:'فویل و کاغذ روغنی'},
+  // نظافت
+  {id:20,cat:'🧹 نظافت',name:'مایع ظرفشویی'},
+  {id:21,cat:'🧹 نظافت',name:'کیسه زباله'},
+  {id:22,cat:'🧹 نظافت',name:'دستمال کاغذی و توالت'},
+  {id:23,cat:'🧹 نظافت',name:'مایع لباسشویی'},
+  // بهداشت
+  {id:24,cat:'🧴 بهداشت',name:'شامپو و نرم‌کننده'},
+  {id:25,cat:'🧴 بهداشت',name:'خمیر دندان و مسواک'},
+  {id:26,cat:'🧴 بهداشت',name:'صابون و مایع دستشویی'},
+  {id:27,cat:'🧴 بهداشت',name:'کرم و لوسیون'},
+  // پوشاک
+  {id:28,cat:'👕 پوشاک',name:'لباس روزمره'},
+  {id:29,cat:'👕 پوشاک',name:'کفش و بوت'},
+  {id:30,cat:'👕 پوشاک',name:'لباس زمستانی'},
+  {id:31,cat:'👕 پوشاک',name:'لباس بچه'},
+  // بچه
+  {id:32,cat:'👶 بچه',name:'پوشک'},
+  {id:33,cat:'👶 بچه',name:'غذای بچه'},
+  {id:34,cat:'👶 بچه',name:'لوازم و اسباب‌بازی'},
+];
+
+let votes={};
+try{votes=JSON.parse(localStorage.getItem('cs_votes')||'{}');}catch(e){}
+function saveVotes(){try{localStorage.setItem('cs_votes',JSON.stringify(votes));}catch(e){}}
+
+function vote(itemId,store){
+  const k=`${itemId}`;
+  if(!votes[k])votes[k]={};
+  votes[k][store]=(votes[k][store]||0)+1;
+  saveVotes();renderItems();
+}
+
+function renderItems(){
+  const q=(document.getElementById('store-search')?.value||'').trim();
+  const items=q?ITEMS.filter(i=>i.name.includes(q)||i.cat.includes(q)):ITEMS;
+  const cats={};
+  items.forEach(i=>{if(!cats[i.cat])cats[i.cat]=[];cats[i.cat].push(i);});
+  const F2=n=>n.toString().replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+
+  document.getElementById('items-list').innerHTML=Object.entries(cats).map(([cat,citems])=>`
+    <div class="card" style="margin-bottom:14px">
+      <div class="card-label">${cat}</div>
+      ${citems.map(item=>{
+        const v=votes[item.id]||{};
+        const top=Object.entries(v).sort((a,b)=>b[1]-a[1])[0];
+        return `<div style="padding:14px 0;border-bottom:1px solid var(--border)">
+          <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:8px">${item.name}</div>
+
+          ${Object.keys(v).length>0?`
+          <div style="margin-bottom:10px">
+            <div style="font-size:10px;font-weight:700;color:var(--muted);letter-spacing:0.08em;margin-bottom:5px">👥 رای کاربران اپ</div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px">
+              ${Object.entries(v).sort((a,b)=>b[1]-a[1]).map(([store,cnt],idx)=>`
+                <span style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:100px;font-size:12px;font-weight:700;font-family:'Vazirmatn',sans-serif;background:${idx===0?'rgba(52,211,153,0.15)':'var(--s2)'};color:${idx===0?'var(--green)':'var(--muted)'};border:1.5px solid ${idx===0?'rgba(52,211,153,0.4)':'var(--border)'}">
+                  ${idx===0?'👑 ':''}${store} ${F2(cnt)}👍
+                </span>`).join('')}
+            </div>
+          </div>`:`<div style="font-size:12px;color:var(--muted);margin-bottom:10px">هنوز کسی نظر نداده — اول باش! 🌟</div>`}
+
+          <div style="font-size:10px;font-weight:700;color:var(--muted);letter-spacing:0.08em;margin-bottom:6px">کجا ارزون‌تره؟ 👇</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px">
+            ${STORES.map(s=>{
+              const c=v[s.n]||0;
+              return `<button onclick="vote(${item.id},'${s.n}')" style="display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:100px;border:1.5px solid ${c>0?'var(--accent)':'var(--border)'};background:${c>0?'rgba(91,141,239,0.1)':'var(--s2)'};color:${c>0?'var(--accent)':'var(--muted)'};font-family:'Vazirmatn',sans-serif;font-size:12px;font-weight:${c>0?700:400};cursor:pointer;transition:all 0.15s">
+                ${s.e} ${s.n}
+              </button>`;
+            }).join('')}
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  `).join('')||`<div class="card" style="text-align:center;color:var(--muted);padding:32px">چیزی پیدا نشد 🔍</div>`;
+}
+function filterItems(){renderItems();}
+
+// ── Calculator ──
+const RENT={downtown:2387,burnaby:2123,surrey:1709,'north-van':2337,'west-van':2511,coquitlam:2123};
+const RCITY={downtown:'داون‌تاون',burnaby:'برنابی',surrey:'سری','north-van':'نورت ونکور','west-van':'وست ونکور',coquitlam:'کوکیتلام'};
+const TRANS={transit:120,car:600,both:720};
+const DC={private:1400,public:220,afterschool:570,home:0};
+let city='downtown',trans='transit',dc='private',adults=2,kids0=1,kids2=0;
+let lastTotal=0,lastRunway=0,lastRc='g';
+
+const F=n=>n.toString().replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const name=()=>document.getElementById('uname').value.trim()||'تو';
+const totalKids=()=>kids0+kids2;
+
+function sel(el,g){
+  document.querySelectorAll(`#${g}-chips .chip`).forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  if(g==='city')city=el.dataset.val;
+  if(g==='trans')trans=el.dataset.val;
+  if(document.getElementById('results').style.display!=='none') calc();
+}
+function selDC(t){
+  dc=t;
+  ['private','public','afterschool','home'].forEach(x=>document.getElementById('dc-'+x).classList.toggle('on',x===t));
+  if(document.getElementById('results').style.display!=='none') calc();
+}
+function step(f,d){
+  if(f==='a'){adults=Math.max(1,Math.min(6,adults+d));document.getElementById('av').textContent=F(adults);}
+  else if(f==='k0'){kids0=Math.max(0,Math.min(4,kids0+d));document.getElementById('k0v').textContent=F(kids0);}
+  else if(f==='k2'){kids2=Math.max(0,Math.min(4,kids2+d));document.getElementById('k2v').textContent=F(kids2);}
+  document.getElementById('dc-card').style.display=totalKids()>0?'block':'none';
+  if(document.getElementById('results').style.display!=='none') calc();
+}
+function updS(id){
+  const v=parseInt(document.getElementById(id).value);
+  document.getElementById(id==='savings'?'sv':'iv').textContent=v===0?'$۰':'$'+F(v.toLocaleString());
+}
+
+function calc(){
+  const savings=parseInt(document.getElementById('savings').value);
+  const income=parseInt(document.getElementById('income').value);
+  const rent=RENT[city],food=(adults+kids0+kids2)*400,tr=TRANS[trans];
+  const daycare=totalKids()>0?DC[dc]*totalKids():0,misc=250;
+  const total=rent+food+tr+daycare+misc;
+  const net=Math.max(total-income,0);
+  const runway=net===0?999:Math.floor(savings/net);
+  lastTotal=total;lastRunway=runway;
+
+  document.getElementById('results').style.display='block';
+  document.getElementById('rtotal').textContent='$'+F(total.toLocaleString());
+
+  const rc=runway<6?'r':runway<12?'a':'g';
+  lastRc=rc;
+  document.getElementById('rrunway').textContent=runway>=99?'نامحدود ∞':F(runway)+' ماه';
+  document.getElementById('rrunway').className='res-num '+rc;
+
+  const bar=document.getElementById('rbar');
+  bar.style.width=Math.min(runway/24*100,100)+'%';
+  bar.style.background=runway<6?'#f87171':runway<12?'#fbbf24':'#34d399';
+
+  // نمایش کسری ماهانه
+  const deficitText = income > 0
+    ? `کسری ماهانه: $${F(net.toLocaleString())} | با این وضع ${runway>=99?'مشکلی نیست 🎉':F(runway)+' ماه وقت داری'}`
+    : `با این وضع ${runway>=99?'مشکلی نیست 🎉':F(runway)+' ماه وقت داری'}`;
+  document.getElementById('rcap').textContent=deficitText;
+
+  // Score badge
+  const score=getScore(runway);
+  document.getElementById('rscore').innerHTML=`
+    <div style="display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 16px;border-radius:100px;background:${score.bg};border:none">
+      <span style="font-size:20px">${score.char}</span>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#fff">${score.label}</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.8)">${score.msg}</div>
+      </div>
+    </div>
+  `;
+
+  const n=name();
+  document.getElementById('greeting').innerHTML=`<strong>${n}</strong>، اینجا نتیجه حساب توئه:`;
+  document.getElementById('rsubsidy').style.display=(totalKids()>0&&income<5000&&dc!=='home')?'flex':'none';
+
+  // Breakdown
+  const items=[{n:'اجاره',v:rent},{n:'خواروبار',v:food},{n:'حمل‌ونقل',v:tr},{n:'دی‌کر',v:daycare},{n:'متفرقه',v:misc}];
+  document.getElementById('breakdown').innerHTML=items.map(i=>`
+    <div class="bk-row"><span class="bk-name">${i.n}</span><span class="bk-val">$${F(i.v.toLocaleString())}</span></div>
+    <div class="bk-track"><div class="bk-fill" style="width:${Math.round(i.v/total*100)}%"></div></div>
+  `).join('');
+
+  // Compare
+  const cities=Object.keys(RENT);
+  document.getElementById('cmp-rows').innerHTML=cities.map(c=>{
+    const r=RENT[c];
+    const t2=r+food+tr+daycare+misc;
+    const net2=Math.max(t2-income,0);
+    const rw2=net2===0?999:Math.floor(savings/net2);
+    const diff=total-t2;
+    const isCur=c===city;
+    const rc2=rw2<6?'r':rw2<12?'a':'g';
+    let tag='';
+    if(isCur) tag=`<span class="cmp-tag same">فعلی</span>`;
+    else if(diff>0) tag=`<span class="cmp-tag save">$${F(diff.toLocaleString())} کمتر</span>`;
+    else if(diff<0) tag=`<span class="cmp-tag cost">$${F(Math.abs(diff).toLocaleString())} بیشتر</span>`;
+    else tag=`<span class="cmp-tag same">یکسان</span>`;
+    return `<div class="cmp-row${isCur?' cur':''}">
+      <span class="cmp-city">${isCur?`<span class="cur-tag">شما</span>`:''} ${RCITY[c]}</span>
+      <span class="cmp-rent">$${F(r.toLocaleString())}</span>
+      <span class="cmp-run ${rc2}">${rw2>=99?'∞':F(rw2)+' ماه'}</span>
+      ${tag}
+    </div>`;
+  }).join('');
+
+  // Checklist
+  const checks=[
+    // فوری
+    {t:'دریافت SIN (Social Insurance Number)',s:'اول از همه — بدون این نمیتونی کار کنی یا حساب باز کنی. از Service Canada بگیر، کمتر از ۱۰ دقیقه طول میکشه.',l:'https://www.canada.ca/en/employment-social-development/services/sin.html',u:'h'},
+    {t:'ثبت‌نام MSP (بیمه درمانی BC)',s:'تا ۳ ماه اول باید بیمه خصوصی بگیری. همین الان ثبت‌نام کن تا زودتر کارت بگیری.',l:'https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/msp',u:'h'},
+    {t:'باز کردن حساب بانکی',s:'CIBC و TD برای نیوکامرها پکیج رایگان سال اول دارن. صرافی‌های ایرانی به TD راحت‌تر حواله میفرستن.',l:'',u:'h'},
+    {t:'تبدیل دلار آمریکا به کانادایی',s:'از صرافی کن نه بانک — نرخ بهتریه. حساب USD هم باز کن تا دلار آمریکاییت رو نگه داری.',l:'',u:'h'},
+    // مهم
+    {t:'ثبت‌نام لیست انتظار دی‌کر دولتی',s:'لیست خیلی طولانیه — همین الان ثبت‌نام کن حتی اگه آماده نیستی. ماهی $1,200 صرفه‌جویی داره.',l:'https://www2.gov.bc.ca/gov/content/family-social-supports/caring-for-young-children',u:'h'},
+    {t:'درخواست Canada Child Benefit (CCB)',s:'برای بچه زیر ۶ سال ماهی تا $619 پول میگیری. فرم RC66 رو پر کن.',l:'https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview.html',u:'m'},
+    {t:'ثبت‌نام GST/HST Rebate',s:'حتی اگه بچه هم نداری، بخشی از مالیات خریدهاتو پس میگیری. از طریق CRA اقدام کن.',l:'https://www.canada.ca/en/revenue-agency/services/child-family-benefits/gsthst-credit.html',u:'m'},
+    {t:'ثبت‌نام CRA (اداره مالیات)',s:'برای دریافت CCB، GST rebate و هر کمک دولتی دیگه‌ای نیاز داری.',l:'https://www.canada.ca/en/revenue-agency.html',u:'m'},
+    {t:'گرفتن BC Services Card',s:'کارت شناسایی + دسترسی به خدمات دولتی BC. با پاسپورت و برگه لندینگ بگیر.',l:'https://id.gov.bc.ca/',u:'m'},
+    // خونه
+    {t:'پیدا کردن خونه دائم',s:'Kijiji و Facebook Marketplace برای ایرانیا محبوب‌ترینن. Rentfaster.ca هم برای ونکور خوبه.',l:'https://www.kijiji.ca',u:'m'},
+    // دوره‌های رایگان
+    {t:'ثبت‌نام در Welcome Centre',s:'کلاس‌های رایگان زبان، رزومه‌نویسی و کاریابی. YMCA، COSTI، MOSAIC و Access از بهترین‌هان.',l:'https://www.ymca.ca',u:'m'},
+    {t:'ثبت‌نام در Indeed و LinkedIn',s:'۸۰٪ کارها از طریق ریفرال پر میشن. پروفایل LinkedIn رو کامل کن و دنبال volunteer برای سابقه کانادایی بگرد.',l:'https://ca.indeed.com',u:'l'},
+    // اپ‌ها
+    {t:'نصب اپ‌های ضروری',s:'Flipp (تخفیف فروشگاه‌ها) — Transit (مسیریاب اتوبوس) — Kijiji (خرید دست دوم) — Google Maps (آفلاین ذخیره کن)',l:'',u:'l'},
+    {t:'آپدیت LinkedIn و شروع نتورکینگ',s:'۸۰٪ کارها از طریق ریفرال پر میشن — همین الان شروع کن.',l:'https://linkedin.com',u:'l'},
+  ];
+  const filteredChecks=totalKids()>0?checks:checks.filter(c=>!c.t.includes('دی‌کر'));
+  document.getElementById('checklist').innerHTML=filteredChecks.map((c,i)=>`
+    <div class="chk-item${c.done?' done':''}" id="chk-${i}" onclick="toggleChk(${i})">
+      <div class="chk-circle">${c.done?'✓':''}</div>
+      <div class="chk-body">
+        <div class="chk-t">${c.t}</div>
+        <div class="chk-s">${c.s}</div>
+        ${c.l?`<a class="chk-link" href="${c.l}" target="_blank" onclick="event.stopPropagation()">بیشتر بدون ←</a>`:''}
+      </div>
+      <span class="urg urg-${c.u}">${c.u==='h'?'فوری':c.u==='m'?'مهم':'توصیه'}</span>
+    </div>
+  `).join('');
+
+  // Nudges
+  const nudges=[];
+  if(['downtown','west-van','north-van'].includes(city))
+    nudges.push({i:'🏘️',t:`<strong>سری یا کوکیتلام</strong> رو در نظر بگیر — اجاره ماهی $600 تا $800 ارزون‌تره و با SkyTrain به داون‌تاون وصله.`});
+  if(trans==='car')
+    nudges.push({i:'🚇',t:`اگه نزدیک SkyTrain زندگی کنی، می‌تونی <strong>ماشین نگیری</strong> — بیمه + گاز + پارکینگ ماهی $400 تا $600 صرفه‌جویی داره.`});
+  if(kids0>0&&dc==='private')
+    nudges.push({i:'👶',t:`برای <strong>دی‌کر دولتی $10/day</strong> همین الان ثبت‌نام کن — لیست انتظار طولانیه ولی ماهی $1,200 صرفه‌جویی داره. <a href="https://www2.gov.bc.ca/gov/content/family-social-supports/caring-for-young-children" target="_blank">ثبت‌نام ←</a>`});
+  if(kids1>0&&dc==='private')
+    nudges.push({i:'🎒',t:`بچه ۳–۵ ساله‌ات رو <strong>پری‌اسکول</strong> بذار — ماهی $500 ارزون‌تر از دی‌کر خصوصیه و برای آمادگی مدرسه هم بهتره.`});
+  if(kids2>0)
+    nudges.push({i:'🏫',t:`برای after school care بچه مدرسه‌ای‌ات، <strong>برنامه‌های دولتی BC</strong> تا $570/ماه کمک هزینه دارن. <a href="https://www2.gov.bc.ca/gov/content/family-social-supports/caring-for-young-children" target="_blank">بیشتر بدون ←</a>`});
+  if(totalKids()>0)
+    nudges.push({i:'💰',t:`<strong>Canada Child Benefit</strong> رو چک کن — برای بچه زیر ۶ سال ماهی تا $600 پول میگیری. <a href="https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview.html" target="_blank">جزئیات ←</a>`});
+  nudges.push({i:'🛒',t:`<strong>اپ Flipp</strong> رو نصب کن — همه فلایرهای فروشگاه‌های اطرافت رو یه جا نشون میده و Superstore price match می‌کنه.`});
+  nudges.push({i:'📦',t:`برای مبل و وسایل خونه <strong>Facebook Marketplace</strong> عالیه — ولی برای گوشی و لپ‌تاپ دقت کن، کلاهبرداری زیاده.`});
+  if(food>1200)
+    nudges.push({i:'🥩',t:`فروشگاه‌های <strong>آسیایی</strong> (T&T، H-Mart) برای سبزیجات و گوشت معمولاً ۲۰–۳۰٪ از Safeway ارزون‌تره.`});
+  if(runway<9)
+    nudges.push({i:'⚠️',t:`<strong>کمتر از ۹ ماه وقت داری، ${name()}!</strong> LinkedIn رو اکتیو کن و دنبال قرارداد پاره‌وقت بگرد — حتی ۲۰ ساعت در هفته خیلی فرق می‌کنه.`});
+  if(income>0)
+    nudges.push({i:'💸',t:`پول اضافه رو با <strong>Wise</strong> به ایران بفرست — نرخ بهتر از بانک داره و سریع‌تره. <a href="https://wise.com" target="_blank">wise.com ←</a>`});
+
+  document.getElementById('nudges').innerHTML=nudges.map(n=>`<div class="ndg-item"><span class="ndg-ico">${n.i}</span><div class="ndg-txt">${n.t}</div></div>`).join('');
+}
+
+function calcAndScroll(){
+  calc();
+  document.getElementById('results').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// Checklist toggle
+const chkState={};
+function toggleChk(i){
+  chkState[i]=!chkState[i];
+  const el=document.getElementById('chk-'+i);
+  el.classList.toggle('done',chkState[i]);
+  el.querySelector('.chk-circle').textContent=chkState[i]?'✓':'';
+}
+
+// Score system
+function getScore(runway){
+  if(runway>=99) return {label:'بی‌نیاز 👑',char:'🧘',bg:'linear-gradient(135deg,#1a8c4e,#34d399)',msg:'تو از اکثر تازه‌واردها وضعیت بهتری داری!'};
+  if(runway>=18) return {label:'امن ✅',char:'😊',bg:'linear-gradient(135deg,#1a8c4e,#34d399)',msg:'با این وضع وقت کافی برای پیدا کردن کار داری 🍁'};
+  if(runway>=12) return {label:'معقول 🙂',char:'🙂',bg:'linear-gradient(135deg,#b45309,#fbbf24)',msg:'یه کمی فشاره ولی میشه مدیریتش کرد!'};
+  if(runway>=6) return {label:'فشار 😰',char:'😰',bg:'linear-gradient(135deg,#b45309,#f97316)',msg:'وقت زیادی نداری — LinkedIn رو همین الان فعال کن!'};
+  return {label:'اضطراری 🚨',char:'😱',bg:'linear-gradient(135deg,#c0392b,#f87171)',msg:'قبل از پیدا کردن کار باید معجزه کنی 💀'};
+}
+
+// Share modal
+function openModal(){
+  const n=name();
+  const score=getScore(lastRunway);
+  const runwayText=lastRunway>=99?'نامحدود ∞':`${lastRunway} ماه`;
+  document.getElementById('share-card-visual').innerHTML=`
+    <div style="background:${score.bg};padding:28px 24px;text-align:center;position:relative;overflow:hidden;font-family:'Vazirmatn',sans-serif">
+      <div style="position:absolute;top:-20px;right:-20px;font-size:80px;opacity:0.1">🍁</div>
+      <div style="position:absolute;bottom:-20px;left:-20px;font-size:80px;opacity:0.1">🍁</div>
+      <div style="font-size:56px;margin-bottom:8px">${score.char}</div>
+      <div style="font-size:13px;font-weight:700;color:rgba(255,255,255,0.7);letter-spacing:0.1em;margin-bottom:4px">${n} در ونکور</div>
+      <div style="font-size:36px;font-weight:800;color:#fff;letter-spacing:-0.02em;margin-bottom:4px">${runwayText}</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.85);margin-bottom:16px">با پس‌انداز فعلی دوام میاری</div>
+      <div style="background:rgba(0,0,0,0.2);border-radius:100px;padding:8px 18px;display:inline-block">
+        <span style="font-size:15px;font-weight:700;color:#fff">${score.label}</span>
+      </div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.8);margin-top:12px">${score.msg}</div>
+      <div style="margin-top:16px;font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:0.05em">newcomerly.ca</div>
+    </div>
+  `;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function bgClose(e){if(e.target===document.getElementById('modal'))closeModal()}
+function copyResult(){
+  const n=name();
+  const score=getScore(lastRunway);
+  const runwayText=lastRunway>=99?'نامحدود':`${lastRunway} ماه`;
+  const txt=`${score.char} ${n} در ونکور — ${runwayText} دوام میاره\n${score.label}\n${score.msg}\n\nمحاسبه کن: newcomerly.ca`;
+  navigator.clipboard.writeText(txt).then(()=>{
+    document.querySelector('.modal-copy').textContent='✓ کپی شد!';
+    setTimeout(()=>{document.querySelector('.modal-copy').textContent='📋 کپی متن'},2000);
+  });
+}
+
+async function saveImage(){
+  const el=document.getElementById('share-card-visual').firstElementChild;
+  const btn=document.querySelector('.modal-copy');
+  btn.textContent='در حال ساخت عکس...';
+  try{
+    const canvas=await html2canvas(el,{scale:2,useCORS:true,backgroundColor:null});
+    const url=canvas.toDataURL('image/png');
+    // Try Web Share API first (mobile)
+    if(navigator.share && navigator.canShare){
+      canvas.toBlob(async blob=>{
+        const file=new File([blob],'newcomerly-result.png',{type:'image/png'});
+        if(navigator.canShare({files:[file]})){
+          await navigator.share({files:[file],title:'نتیجه Newcomerly'});
+        } else {
+          downloadImage(url);
+        }
+      });
+    } else {
+      downloadImage(url);
+    }
+  }catch(e){
+    btn.textContent='😅 دستی اسکرین‌شات بگیر';
+  }
+  setTimeout(()=>{btn.textContent='📸 ذخیره عکس'},2000);
+}
+
+function downloadImage(url){
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='newcomerly-result.png';
+  a.click();
+}
+
+updS('savings');updS('income');
+</script>
+<!-- Packing Tab -->
+<div id="tab-pack" class="wrap" style="display:none">
+
+  <div class="card" style="background:linear-gradient(135deg,rgba(91,141,239,0.1),rgba(124,109,250,0.08));border-color:rgba(91,141,239,0.3)">
+    <div style="font-size:13px;color:var(--text);line-height:1.7">
+      📋 این لیست از تجربه مهاجران ایرانی جمع‌آوری شده. هر آیتم رو که آماده کردی تیک بزن.
+    </div>
+  </div>
+
+  <div id="pack-list"></div>
+
+</div>
+
+<!-- Bottom Nav -->
+<nav class="bottom-nav">
+  <button class="bnav-item on" id="bnav-calc" onclick="switchTab('calc')">
+    <span class="bnav-ico">🧮</span>
+    <span class="bnav-lbl">حساب‌کتاب</span>
+  </button>
+  <button class="bnav-item" id="bnav-stores" onclick="switchTab('stores')">
+    <span class="bnav-ico">🛍️</span>
+    <span class="bnav-lbl">کجا بخرم؟</span>
+  </button>
+  <button class="bnav-item" id="bnav-pack" onclick="switchTab('pack')">
+    <span class="bnav-ico">🧳</span>
+    <span class="bnav-lbl">چی بیارم؟</span>
+  </button>
+</nav>
+
+</body>
+</html>
